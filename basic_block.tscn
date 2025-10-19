@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://cbd42a3i6i0r4"]
+
+[ext_resource type="Texture2D" uid="uid://dsyylm5pxceen" path="res://assets/spritesheet-breakout.png" id="1_mheps"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iorfg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m331g"]
+atlas = ExtResource("1_mheps")
+region = Rect2(32, 176, 32, 16)
+
+[node name="BasicBlock" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_iorfg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_m331g")
