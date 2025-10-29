@@ -35,14 +35,20 @@ func handleCollisions():
 	
 		
 func handleOutOfBounds():
+	handleX()
+	handleY()
+	
+func handleX():
 	var viewport = get_viewport_rect()
-	if(position.y < 0):
-		velocity.y = 1 * SPEED
-	if(position.y > viewport.size.y):
-		#GlobalSignals.game_over.emit()
-		velocity.y = -1 * SPEED
 	if(position.x < 0):
 		velocity.x = 1 * SPEED
 	if(position.x > viewport.size.x):
 		velocity.x = -1 * SPEED
 	
+func handleY():
+	var viewport = get_viewport_rect()
+	if(position.y < 0):
+		velocity.y = -velocity.y
+		
+	if(position.y > viewport.size.y):
+		GlobalSignals.game_over.emit()
