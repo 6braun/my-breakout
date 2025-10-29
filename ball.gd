@@ -14,7 +14,7 @@ func _enter_tree() -> void:
 	position = Vector2(halfX, y)
 	
 	# Todo: random angle on begin
-	velocity = Vector2(0, 1).normalized() * SPEED
+	velocity = Vector2(1, 1).normalized() * SPEED
 
 func _physics_process(delta: float) -> void:
 	move_and_slide()
@@ -24,15 +24,18 @@ func _physics_process(delta: float) -> void:
 func handleCollisions():
 	var collisionCount = get_slide_collision_count()
 	if collisionCount > 0:
-		print("collisions: ", collisionCount)
 		var collision: KinematicCollision2D  = get_slide_collision(0)
 		print(collision.get_angle())
 		velocity.y = -1 * SPEED
 		
 func handleOutOfBounds():
 	var viewport = get_viewport_rect()
-	print(position.y, "viewport:" , viewport.position.y)
-	if(position.y < viewport.position.y):
-		print("OUT")
+	if(position.y < 0):
 		velocity.y = 1 * SPEED
+	if(position.y > viewport.size.y):
+		velocity.y = -1 * SPEED
+	if(position.x < 0):
+		velocity.x = 1 * SPEED
+	if(position.x > viewport.size.x):
+		velocity.x = -1 * SPEED
 	

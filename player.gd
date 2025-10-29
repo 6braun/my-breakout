@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var SPEED = 800;
+var SPEED = 1000;
 
 func _enter_tree() -> void:
 
