@@ -4,7 +4,6 @@ var SPEED = 1000;
 
 func _enter_tree() -> void:
 
-	print(get_viewport_rect().size.x)
 	var halfX = get_viewport_rect().size.x / 2
 	var y = get_viewport_rect().size.y / 1.1
 	

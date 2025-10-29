@@ -1,0 +1,57 @@
+[gd_scene load_steps=8 format=3 uid="uid://dfb33n1syxw3m"]
+
+[ext_resource type="Script" uid="uid://dbwv5m6tmv041" path="res://brick.gd" id="1_ak42d"]
+[ext_resource type="Texture2D" uid="uid://dsyylm5pxceen" path="res://assets/spritesheet-breakout.png" id="2_q3hst"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d8ys5"]
+size = Vector2(32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ak42d"]
+atlas = ExtResource("2_q3hst")
+region = Rect2(192, 176, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3hst"]
+atlas = ExtResource("2_q3hst")
+region = Rect2(128, 176, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8ys5"]
+atlas = ExtResource("2_q3hst")
+region = Rect2(32, 176, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7n11x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ak42d")
+}],
+"loop": true,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3hst")
+}],
+"loop": true,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d8ys5")
+}],
+"loop": true,
+"name": &"3",
+"speed": 5.0
+}]
+
+[node name="Brick" type="StaticBody2D"]
+script = ExtResource("1_ak42d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_d8ys5")
+
+[node name="Health" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_7n11x")
+animation = &"3"
+autoplay = "3"

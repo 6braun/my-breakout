@@ -1,20 +1,20 @@
 extends CharacterBody2D
 
-
 const SPEED = 800.0
-const VELOCITY = Vector2.ZERO
-
 
 func _enter_tree() -> void:
-
-	print(get_viewport_rect().size.x)
+	
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	
 	var halfX = get_viewport_rect().size.x / 2
-	var y = get_viewport_rect().size.y / 1.3
+	var y = get_viewport_rect().size.y / 1.5
 	
 	position = Vector2(halfX, y)
 	
 	# Todo: random angle on begin
 	velocity = Vector2(1, 1).normalized() * SPEED
+
+
 
 func _physics_process(delta: float) -> void:
 	move_and_slide()
@@ -25,14 +25,21 @@ func handleCollisions():
 	var collisionCount = get_slide_collision_count()
 	if collisionCount > 0:
 		var collision: KinematicCollision2D  = get_slide_collision(0)
-		print(collision.get_angle())
-		velocity.y = -1 * SPEED
+		var n := collision.get_normal()
+		velocity = velocity.bounce(n).normalized() * SPEED
+		move_and_slide()
+		var hit := collision.get_collider()
+		
+		if hit.has_method("hit"):
+			hit.hit()
+	
 		
 func handleOutOfBounds():
 	var viewport = get_viewport_rect()
 	if(position.y < 0):
 		velocity.y = 1 * SPEED
 	if(position.y > viewport.size.y):
+		#GlobalSignals.game_over.emit()
 		velocity.y = -1 * SPEED
 	if(position.x < 0):
 		velocity.x = 1 * SPEED

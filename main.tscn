@@ -1,9 +1,10 @@
 [gd_scene load_steps=3 format=3 uid="uid://crdy8i0x22j0f"]
 
-[ext_resource type="PackedScene" uid="uid://bq0vbbvmldr5o" path="res://player.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://b5dd6uwve0ba1" path="res://ball.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://c2egsvopeke70" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b8uoo7dhh4of1" path="res://main_menu.tscn" id="2_1bvp3"]
 
 [node name="main" type="Node"]
+script = ExtResource("1_h2yge")
 
 [node name="Background" type="ColorRect" parent="."]
 anchors_preset = 15
@@ -13,8 +14,6 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0.4202265, 0.42022645, 1)
 
-[node name="Player" parent="." instance=ExtResource("1_ig7tw")]
-position = Vector2(11, 11)
+[node name="MainMenu" parent="." instance=ExtResource("2_1bvp3")]
 
-[node name="Ball" parent="." instance=ExtResource("2_0xm2m")]
-position = Vector2(740, 557)
+[node name="Levelroot" type="Node" parent="."]
